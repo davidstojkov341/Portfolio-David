@@ -1,0 +1,56 @@
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="masum_stil.css">
+        <script src="masum_javascript.js" defer></script>
+
+    </head>
+    <body>
+        <header class="main_header">
+
+              <div class="hamburger" onclick="toggleMenu()">
+                   ☰
+              </div>
+
+            <nav>
+                <select style="margin-right: 110px;">
+                    <option>Јазици</option>
+                </select>
+                <span class="logo_tekst">Портофолио Давид Стојков</span>
+            </nav>
+            
+
+            <nav class="kopcinja_menu">
+                <a href="#">Дома</a>
+                <a href="#">Услуги</a>
+                <a href="#">Галерија</a>
+                <a href="#">Препораки</a>
+                <a href="#">Контакт</a>
+            </nav>
+        </header>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        
+
+    </body>
+</html>

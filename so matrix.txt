@@ -1,0 +1,368 @@
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="masum_stil.css">
+    <script src="masum_javascript.js" defer></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+<body>
+    <canvas id="matrix"></canvas>
+    <header class="main_header">
+        <div style="display:flex; justify-content:space-between; width:100%;">
+            <div class="hamburger" onclick="toggleMenu()">
+                ☰
+            </div>
+
+            <div class="jazici_menu">
+
+                <div class="jazici_button">
+                    <img src="makedonija.png" width="25"> 🇲🇰  ▾
+                </div>
+
+                <div class="jazici_lista">
+                    <a href="#"><img src="makedonija.png" width="20"> 🇲🇰 </a>
+                    <a href="#"><img src="england.png" width="20"> English</a>
+                    <a href="#"><img src="germany.png" width="20"> Deutsch</a>
+                </div>
+
+            </div>
+            <div style="margin-top:25px">
+                <span class="logo_tekst">Портофолио Давид Стојков</span>
+            </div>
+
+            <div>
+                <nav class="kopcinja_menu" id="kopcinja_menu">
+                    <a href="#">Дома</a>
+                    <a href="#">Услуги</a>
+                    <a href="#">Галерија</a>
+                    <a href="#">Препораки</a>
+                    <a href="#">Контакт</a>
+                    <a href="https://www.facebook.com/profile.php?id=61580486207090" target="_blank" class="fa-brands fa-facebook"><b></b></a>
+                    <a href="https://www.instagram.com/stojkow_d/" class="fa-brands fa-instagram"></a>
+                </nav>
+            </div>
+
+        </div>
+
+
+
+
+
+    </header>
+
+    
+
+        
+            
+                <section class="box_pocetna">
+                    <h1 class="box_logo_tekst">Добре дојдовте!</h1>
+                </section>
+            
+        
+    
+
+
+
+    
+
+
+
+
+
+    <script>
+        function toggleMenu() {
+            var menu = document.getElementById("kopcinja_menu");
+
+            if (menu.style.display === "flex") {
+                menu.style.display = "none";
+            } else {
+                menu.style.display = "flex";
+            }
+        }
+
+
+
+
+
+
+        const canvas = document.getElementById("matrix");
+        const ctx = canvas.getContext("2d");
+
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const letters = "アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワ";
+        const lettersArray = letters.split("");
+
+        const fontSize = 16;
+        const columns = canvas.width / fontSize;
+
+        const drops = [];
+
+        for (let x = 0; x < columns; x++) {
+            drops[x] = 1;
+        }
+
+        function draw() {
+
+            ctx.fillStyle = "rgba(0,0,0,0.05)";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.fillStyle = "#00ff00";
+            ctx.font = fontSize + "px monospace";
+
+            for (let i = 0; i < drops.length; i++) {
+
+                const text = lettersArray[Math.floor(Math.random() * lettersArray.length)];
+
+                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+                if (drops[i] * fontSize > canvas.height && Math.random() > 0.975)
+                    drops[i] = 0;
+
+                drops[i]++;
+
+            }
+
+        }
+
+        setInterval(draw, 33);
+    </script>
+
+
+
+
+    <style>
+        /* ===== Global reset ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+           
+
+        }
+
+
+        #matrix {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: black;
+            z-index: -1;
+        }
+
+        /* ===== Header ===== */
+        .main_header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: black;
+            padding: 25px 30px;
+            color: white;
+            position: relative;
+            font-size: 18px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(5px);
+        }
+
+
+
+        .jazici_menu {
+            position: relative;
+            display: inline-block;
+            font-size: 23px;
+            margin-top: 28px;
+        }
+
+        .jazici_button {
+            color: yellow;
+            cursor: pointer;
+        }
+
+        .jazici_lista {
+            display: none;
+            position: absolute;
+            background: black;
+            min-width: 150px;
+        }
+
+            .jazici_lista a {
+                display: block;
+                padding: 8px;
+                color: white;
+                text-decoration: none;
+            }
+
+        .jazici_menu:hover .jazici_lista {
+            display: block;
+        }
+
+
+
+
+
+        /* ===== Logo text ===== */
+        .logo_tekst {
+            color: white;
+            font-size: 23px;
+            font-family: cursive;
+        }
+
+        /* ===== Navigation buttons ===== */
+        .kopcinja_menu {
+            display: flex;
+            gap: 3px;
+            margin-top: 22px;
+            font-size: 23px;
+        }
+
+            .kopcinja_menu a {
+                color: yellow;
+                text-decoration: none;
+                padding: 8px 11px;
+                position: relative;
+            }
+
+                /* линијата */
+                .kopcinja_menu a::after {
+                    content: "";
+                    position: absolute;
+                    left: 0;
+                    bottom: -3px;
+                    width: 0%;
+                    height: 2px;
+                    background: yellow;
+                    transition: width 2s;
+                }
+
+                /* hover */
+                .kopcinja_menu a:hover::after {
+                    width: 100%;
+                }
+
+                /* активен таб */
+                .kopcinja_menu a.active::after {
+                    width: 100%;
+                }
+
+        .fa-instagram {
+            color: yellow;
+            font-size: 20px;
+            margin-left: 10px;
+        }
+
+        .fa-facebook-f {
+            color: yellow;
+            font-size: 20px;
+            margin-left: 10px;
+        }
+
+
+
+        /* ===== Hamburger ===== */
+        .hamburger {
+            display: none;
+            font-size: 28px;
+            cursor: pointer;
+            color: white;
+        }
+
+
+        .box_pocetna {
+            background-color: #1a1a1a;
+            height: 700px;
+            width: 90%;
+            max-width: 800px;
+            margin: 110px auto; /* центрира */
+            border-radius:6px;
+        }
+
+        .box_logo_tekst {
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-family: Tahoma,sans-serif;
+        }
+
+
+
+        /* ===== Responsive (Mobile) ===== */
+        @media (max-width: 768px) {
+
+            .main_header {
+                flex-direction: column; /* наместо ред → колона */
+                align-items: center;
+                gap: 10px;
+                backdrop-filter: blur(5px);
+            }
+
+            .logo_tekst {
+                margin-left: 15px;
+                font-size: 15px;
+                font-family: cursive;
+            }
+
+            .jazici {
+                font-size: 15px;
+            }
+
+
+
+
+            .kopcinja_menu {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 70px;
+                right: 0;
+                width: 100%;
+                background-color: black;
+                text-align: center;
+            }
+
+                .kopcinja_menu a {
+                    padding: 15px;
+                    border-top: 1px solid #333;
+                }
+
+            .hamburger {
+                display: block;
+                align-self: flex-end;
+                margin-right: 10px;
+                margin-left: -20px;
+            }
+
+            select {
+                margin-right: 0 !important;
+            }
+        }
+
+
+        
+    </style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</body>
+</html>
